@@ -151,6 +151,9 @@ export function createModelResources(): ModelResources {
             assertUsable();
             const root = new Container3D();
             roots.add(root);
+            root.once('destroyed', () => {
+                roots.delete(root);
+            });
             return root;
         },
 

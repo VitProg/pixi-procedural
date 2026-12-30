@@ -98,3 +98,28 @@ test('invalid input is rejected without changing later resource use', () => {
     assert.doesNotThrow(() => createBenchModel(resources));
     resources.dispose();
 });
+
+
+test('external view destruction releases resource ownership without destroying shared assets', () => {
+    const resources = createModelResources();
+    const tree = createTreeModel(resources);
+    const cube = resources.cube();
+    const originalGeometryDestroy = cube.destroy.bind(cube);
+    let geometryDestroyCalls = 0;
+    cube.destroy = (...args) => {
+        geometryDestroyCalls += 1;
+        originalGeometryDestroy(...args);
+    };
+    const originalDestroy = tree.root.destroy.bind(tree.root);
+    let destroyCalls = 0;
+    tree.root.destroy = (options) => {
+        destroyCalls += 1;
+        originalDestroy(options);
+    };
+
+    tree.root.destroy({ children: true, geometry: false, material: false });
+    assert.equal(geometryDestroyCalls, 0);
+    resources.dispose();
+    assert.equal(geometryDestroyCalls, 1);
+    assert.equal(destroyCalls, 1);
+});
