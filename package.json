@@ -1,0 +1,41 @@
+{
+  "name": "pixi-procedural",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "author": "VitProg",
+  "license": "MIT",
+  "description": "Reusable procedural 3D models for PixiJS",
+  "homepage": "https://github.com/VitProg/pixi-procedural#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VitProg/pixi-procedural.git"
+  },
+  "bugs": { "url": "https://github.com/VitProg/pixi-procedural/issues" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "node node_modules/@typescript/native/bin/tsc -p tsconfig.json",
+    "typecheck": "node node_modules/@typescript/native/bin/tsc -p tsconfig.json --noEmit && node node_modules/@typescript/native/bin/tsc -p gallery/tsconfig.json --noEmit",
+    "test": "pnpm run build && node --test test/*.test.mjs",
+    "gallery:build": "vite build --config gallery/vite.config.ts",
+    "gallery": "vite --config gallery/vite.config.ts --host 127.0.0.1"
+  },
+  "peerDependencies": {
+    "@pixi/3d": "^0.2.1",
+    "pixi.js": "^8.24.0"
+  },
+  "devDependencies": {
+    "@pixi/3d": "0.2.1",
+    "@typescript/native": "npm:typescript@7.1.2",
+    "@types/node": "24.10.1",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vite": "8.4.6",
+    "pixi.js": "8.24.0"
+  },
+  "engines": { "node": ">=24.0.0" }
+}

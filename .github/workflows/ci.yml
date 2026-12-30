@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main, codex/ecs-pixi-refactor]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Enable pnpm
+        run: corepack enable && corepack prepare pnpm@12.31.0 --activate
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Typecheck
+        run: pnpm run typecheck
+      - name: Build declarations
+        run: pnpm run build
+      - name: Test model factories
+        run: pnpm run test
+      - name: Build gallery
+        run: pnpm run gallery:build
